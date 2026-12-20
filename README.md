@@ -27,6 +27,8 @@ Updates to these files should be made _here_, not in any of the downstream repos
   - `sbt bumpSources` moves every pin to the newest commit of its repository's default branch.
   - A pin of `file:../megalingual` builds a local checkout instead, to try out a change before it is pushed.
   - A published library still names versions in its POM, so releasing one is refused unless each pin is the commit of a release.
+  - The one sbt that builds a project compiles every repository it builds from source too, so a project with several may need more heap than sbt's default of 1 GB, given in its `.sbtopts` (`-J-Xmx3G`).
+    With too little, a build may hang rather than fail.
 
 ### IDE configuration
 
