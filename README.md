@@ -17,6 +17,17 @@ Updates to these files should be made _here_, not in any of the downstream repos
 - GitHub [Actions](https://github.com/features/actions) workflows to verify build integrity.
 - [Scala Steward](https://github.com/scala-steward-org/scala-steward) integration for automatic dependency updates.
 
+### Dependencies between projects
+
+- [`Sources`](project/Sources.scala), with which a project depends on another of my repositories built from its source at a pinned commit, rather than on a published artefact, so that nothing need be released for one project to use a change to another.
+  Third-party dependencies are still taken from [Maven Central](https://central.sonatype.com/).
+  - A project depends on a project of another repository's build by reference, as in `.dependsOn(Sources.project("SgtSwagrid/megalingual", "megalingualJS"))`.
+  - The commits are pinned in `project/sources.properties`, one line per repository (`SgtSwagrid/megalingual = <full commit id>`).
+    Only the file of the build that sbt was started in is read, so it lists every repository built from source, including those that its dependencies depend on in turn, and each is built at exactly one commit.
+  - `sbt bumpSources` moves every pin to the newest commit of its repository's default branch.
+  - A pin of `file:../megalingual` builds a local checkout instead, to try out a change before it is pushed.
+  - A published library still names versions in its POM, so releasing one is refused unless each pin is the commit of a release.
+
 ### IDE configuration
 
 - Some config for [IntelliJ IDEA](https://www.jetbrains.com/idea/) and [Visual Studio Code](https://code.visualstudio.com/).
