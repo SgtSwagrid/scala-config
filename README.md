@@ -17,6 +17,20 @@ Updates to these files should be made _here_, not in any of the downstream repos
 - GitHub [Actions](https://github.com/features/actions) workflows to verify build integrity.
 - [Scala Steward](https://github.com/scala-steward-org/scala-steward) integration for automatic dependency updates.
 
+### Dependencies between projects
+
+- [`Sources`](project/Sources.scala), with which a project depends on another of my repositories built from its source at a given commit, rather than on a published artefact, so that nothing need be released for one project to use a change to another.
+  Third-party dependencies are still taken from [Maven Central](https://central.sonatype.com/).
+  - A project depends on a project of another repository's build by reference, as in `.dependsOn(Sources.project("SgtSwagrid/megalingual", V.megalingual, "megalingualJS"))`.
+  - The commit is a full commit id, written where the build keeps the versions of its other dependencies (`val megalingual = "<full commit id>"`).
+  - Every build names the commits of its own dependencies, and nothing overrides them.
+    Where two builds loaded together depend on the same repository, both must name the same commit of it, or sbt refuses to load them (`Overlapping output directories`).
+    So the commit of a repository that a dependency also depends on is moved in the dependency first.
+  - `sbt -Dsources.SgtSwagrid/megalingual=../megalingual` builds a local checkout instead, whichever build depends on it, to try out a change before it is pushed.
+  - A published library still names versions in its POM, so releasing one is refused unless each commit is that of a release.
+  - The one sbt that builds a project compiles every repository it builds from source too, so a project with several may need more heap than sbt's default of 1 GB, given in its `.sbtopts` (`-J-Xmx3G`).
+    With too little, a build may hang rather than fail.
+
 ### IDE configuration
 
 - Some config for [IntelliJ IDEA](https://www.jetbrains.com/idea/) and [Visual Studio Code](https://code.visualstudio.com/).
