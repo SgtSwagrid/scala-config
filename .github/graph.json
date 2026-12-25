@@ -20,7 +20,7 @@
         "name": "scala-library-config"
       },
       "ignore": [
-        "CONTRIBUTING.md"
+        ".github/CONTRIBUTING.md"
       ]
     }, {
       "target": {
@@ -28,7 +28,7 @@
         "name": "scala-browser-plugin-config"
       },
       "ignore": [
-        "CONTRIBUTING.md",
+        ".github/CONTRIBUTING.md",
         ".github/workflows/docs.yml"
       ]
     }
