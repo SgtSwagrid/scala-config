@@ -36,7 +36,6 @@ Updates to these files should be made _here_, not in any of the downstream repos
 - Some config for [IntelliJ IDEA](https://www.jetbrains.com/idea/) and [Visual Studio Code](https://code.visualstudio.com/).
   Including IDE config can be controversial, but it is sanitized and helps to enable a consistent development experience.
 - [Claude Code](https://claude.com/product/claude-code) integration with IntelliJ.
-- An environment definition for GitHub [Codespaces](https://github.com/features/codespaces).
 
 ### Licensing
 
