@@ -31,6 +31,15 @@ Updates to these files should be made _here_, not in any of the downstream repos
   - The one sbt that builds a project compiles every repository it builds from source too, so a project with several may need more heap than sbt's default of 1 GB, given in its `.sbtopts` (`-J-Xmx3G`).
     With too little, a build may hang rather than fail.
 
+### JavaScript
+
+- [`ManagedNode`](project/ManagedNode.scala), which downloads the [Node.js](https://nodejs.org/) that runs whatever a build compiles to JavaScript, such as the tests of a [Scala.js](https://www.scala-js.org/) project, so that nobody need install one.
+  - It is downloaded from nodejs.org when a task first asks for `ManagedNode.nodeExecutable`, at the version fixed there, and checked against the SHA-256 written there before it is unpacked.
+    No other is ever used, not even one on the `PATH`, so the same Node.js runs everywhere.
+  - It is kept beside sbt's own cache (`~/.cache/sbt/node` on Linux), outside any repository, where every build shares it.
+    A build that compiles nothing to JavaScript never asks for it, and so downloads nothing.
+  - A configuration downstream that brings Scala.js points its `jsEnv` there, as [Scala Website Config](https://github.com/SgtSwagrid/scala-website-config) does.
+
 ### IDE configuration
 
 - Some config for [IntelliJ IDEA](https://www.jetbrains.com/idea/) and [Visual Studio Code](https://code.visualstudio.com/).
