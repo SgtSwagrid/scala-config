@@ -27,7 +27,6 @@ object IdeSettings extends AutoPlugin:
         file(".metals"),
         file(".bsp"),
         file(".bloop"),
-        file(".jvmopts"),
         file("project/project"),
 
         // IDEs
