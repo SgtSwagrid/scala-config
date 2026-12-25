@@ -10,7 +10,10 @@
       "target": {
         "owner": "SgtSwagrid",
         "name": "scala-website-config"
-      }
+      },
+      "ignore": [
+        ".github/workflows/docs.yml"
+      ]
     }, {
       "target": {
         "owner": "SgtSwagrid",
@@ -25,7 +28,8 @@
         "name": "scala-browser-plugin-config"
       },
       "ignore": [
-        "CONTRIBUTING.md"
+        "CONTRIBUTING.md",
+        ".github/workflows/docs.yml"
       ]
     }
   ]
