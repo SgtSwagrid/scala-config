@@ -27,7 +27,6 @@ object IdeSettings extends AutoPlugin:
         file(".metals"),
         file(".bsp"),
         file(".bloop"),
-        file(".jvmopts"),
         file("project/project"),
 
         // IDEs
@@ -46,8 +45,7 @@ object IdeSettings extends AutoPlugin:
         // Agents
         file("AGENTS.md"),
         file(".claude"),
-        file(".mcp.json"),
-        file(".playwright.mcp"),
+        file(".playwright-mcp"),
         file(".scala-steward.conf"),
       )
 
