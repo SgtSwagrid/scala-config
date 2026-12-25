@@ -46,8 +46,7 @@ object IdeSettings extends AutoPlugin:
         // Agents
         file("AGENTS.md"),
         file(".claude"),
-        file(".mcp.json"),
-        file(".playwright.mcp"),
+        file(".playwright-mcp"),
         file(".scala-steward.conf"),
       )
 
