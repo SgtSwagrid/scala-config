@@ -4,7 +4,14 @@
     <ScalaCodeStyleSettings>
       <option name="SCALAFMT_REFORMAT_ON_FILES_SAVE" value="true" />
       <option name="FORMATTER" value="1" />
+      <option name="MULTILINE_STRING_INSERT_MARGIN_ON_ENTER" value="false" />
       <option name="USE_SCALA3_INDENTATION_BASED_SYNTAX" value="true" />
+      <option name="PROCESS_MARGIN_ON_COPY_PASTE" value="false" />
     </ScalaCodeStyleSettings>
+    <codeStyleSettings language="Scala">
+      <option name="LINE_COMMENT_AT_FIRST_COLUMN" value="false" />
+      <option name="BLOCK_COMMENT_AT_FIRST_COLUMN" value="false" />
+      <option name="LINE_COMMENT_ADD_SPACE" value="true" />
+    </codeStyleSettings>
   </code_scheme>
 </component>
