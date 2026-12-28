@@ -7,9 +7,6 @@
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
   "files.watcherExclude": {
-    "**/.bsp": true,
-    "**/.jvm": true,
-    "**/.js": true,
     "**/target/**": true
   },
   "[scala]": {
