@@ -27,6 +27,7 @@ object IdeSettings extends AutoPlugin:
         file(".bsp"),
         file(".bloop"),
         file(".playwright-mcp"),
+        file(".claude/worktrees"),
 
         // IDEs
         file(".idea"),
