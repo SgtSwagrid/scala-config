@@ -22,11 +22,6 @@ node_modules/
 .metals/
 metals.sbt
 
-# VSCode (share workspace settings and extensions)
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-
 # Agents
 .claude/settings.local.json
 .claude/worktrees/
