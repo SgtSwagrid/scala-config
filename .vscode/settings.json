@@ -10,9 +10,7 @@
     "**/target": true,
     "**/.bloop": true,
     "**/.metals": true,
-    "**/.bsp": true,
-    "**/.jvm": true,
-    "**/.js": true
+    "**/.bsp": true
   },
   "[scala]": {
     "editor.formatOnSave": true,
